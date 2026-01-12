@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>약수 계산기</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 35px 40px;
+            width: 380px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            color: #5a4fcf;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        input:focus {
+            border-color: #5a4fcf;
+            box-shadow: 0 0 0 3px rgba(90, 79, 207, 0.15);
+        }
+
+        p {
+            margin: 18px 0 6px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .answer,
+        .answer2 {
+            display: block;
+            min-height: 24px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #5a4fcf;
+            word-break: break-word;
+        }
+
+        .divider {
+            height: 1px;
+            background: #eee;
+            margin: 20px 0;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        .footer strong {
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>약수 계산기</h1>
+
+        <!-- 숫자 입력 -->
+        <input
+            class="input"
+            type="number"
+            placeholder="약수를 구할 수를 입력 후 Enter"
+        >
+
+        <!-- 약수 출력 -->
+        <p>약수</p>
+        <span class="answer"></span>
+
+        <div class="divider"></div>
+
+        <!-- 약수 개수 출력 -->
+        <p>약수 개수</p>
+        <span class="answer2"></span>
+
+        <!-- 하단 문구 -->
+        <div class="footer">
+            무단 복제 금지합니다.<br>
+            <strong>KB국민 604490-74-445627 임종혁</strong><br>
+            made by moossb & unicore
+        </div>
+    </div>
+
+    <script>
+        // 입력창 가져오기
+        const inputElem = document.querySelector(".input");
+
+        // 약수 출력 요소
+        const answerElem = document.querySelector(".answer");
+
+        // 약수 개수 출력 요소
+        const answer2Elem = document.querySelector(".answer2");
+
+        // 키보드 입력 이벤트
+        inputElem.addEventListener("keydown", event => {
+
+            // Enter 키를 눌렀을 때 실행
+            if (event.code === "Enter") {
+
+                // 입력한 숫자
+                let num = Number(inputElem.value);
+
+                // 약수를 저장할 배열
+                let divisors = [];
+
+                // 1부터 num까지 반복 (기본 알고리즘)
+                for (let i = 1; i <= num; i++) {
+
+                    // 나누어 떨어지면 약수
+                    if (num % i === 0) {
+                        divisors.push(i);
+                    }
+                }
+
+                // 약수 출력
+                answerElem.innerHTML = divisors.join(", ");
+
+                // 약수 개수 출력
+                answer2Elem.innerHTML = divisors.length;
+            }
+        });
+    </script>
+</body>
+</html>
